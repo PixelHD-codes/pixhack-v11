@@ -1,0 +1,44 @@
+name: Build PixHack 1.21.11 Update
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.0'
+
+      - name: Build Client Mod and PaperMC Plugin
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/output_jars"
+
+          CLIENT_DIR=$(dirname "$(find "$GITHUB_WORKSPACE" -path '*/pixhack-client/build.gradle' -print -quit)")
+          cd "$CLIENT_DIR"
+          gradle build
+          cp build/libs/*.jar "$GITHUB_WORKSPACE/output_jars/"
+          rm -f "$GITHUB_WORKSPACE/output_jars/"*-sources.jar
+
+          PAPER_DIR=$(dirname "$(find "$GITHUB_WORKSPACE" -path '*/pixhack-paper-plugin/build.gradle' -print -quit)")
+          cd "$PAPER_DIR"
+          gradle build
+          cp build/libs/*.jar "$GITHUB_WORKSPACE/output_jars/"
+
+      - name: Upload Mod & PaperMC Plugin JARs
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixhack-1.21.11-update-jars
+          path: output_jars/*.jar
