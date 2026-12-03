@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "pixhack",
+  "version": "${version}",
+  "name": "PixHack - Hacker Packet",
+  "description": "PixHack v1.1 fuer Minecraft 1.21.11 & PaperMC: Anti-Fly Bypass, Spieler-TP, Creative-Fix, Godmode & ClickGUI (Rechts-Shift).",
+  "authors": [
+    "PixHack"
+  ],
+  "license": "MIT",
+  "icon": "assets/pixhack/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.pixhack.PixHackClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
